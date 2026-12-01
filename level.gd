@@ -18,6 +18,7 @@ const HEAT_GAUGE_EMPTY_COLOR := Color(0.18, 0.26, 0.18, 0.75)
 @onready var end_portal: Node2D = get_node_or_null("End Portal") as Node2D
 @onready var victory_audio: AudioStreamPlayer = $VictoryAudio
 @onready var game_over_audio: AudioStreamPlayer = $GameOverAudio
+@onready var toxic_berry_audio: AudioStreamPlayer = $ToxicBerryAudio
 
 var movement_hints: Array[Label] = []
 var heat_gauge_bars: Array[TextureRect] = []
@@ -66,6 +67,7 @@ func _on_player_died() -> void:
 
 func _on_toxic_berry_collected() -> void:
 	toxic_berry_count += 1
+	toxic_berry_audio.play()
 	_update_count_label()
 	_update_heat_gauge(true)
 

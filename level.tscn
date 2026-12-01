@@ -20,6 +20,7 @@
 [ext_resource type="PackedScene" path="res://hazards/crystal_spikes/crystal_spikes.tscn" id="25_crystal_spikes"]
 [ext_resource type="AudioStream" uid="uid://difm4hr8xo2gb" path="res://audio/victory.mp3" id="26_victory_audio"]
 [ext_resource type="AudioStream" uid="uid://deqkemxyjv8jl" path="res://audio/game_over.mp3" id="27_game_over_audio"]
+[ext_resource type="AudioStream" path="res://audio/got_item.mp3" id="29_toxic_berry_audio"]
 [ext_resource type="Script" uid="uid://da674lvjbdjc0" path="res://hazards/falling_spikes/falling_spike_spawner.gd" id="28_falling_spike_spawner"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_intro_01"]
@@ -127,6 +128,10 @@ volume_db = -30.657
 process_mode = 3
 stream = ExtResource("27_game_over_audio")
 volume_db = -30.268
+
+[node name="ToxicBerryAudio" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("29_toxic_berry_audio")
+volume_db = -6.0
 
 [node name="GroundScenery" type="Node2D" parent="." unique_id=960580900]
 z_index = -1
