@@ -13,7 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://d0kmoufnw3dmm" path="res://intro/zoom_in_and_out_intro.png" id="17_intro_sheet"]
 [ext_resource type="Texture2D" uid="uid://bjp3esvgx5cis" path="res://ui_heat_gauge_fill.png" id="19_heat_gauge_fill"]
 [ext_resource type="Script" uid="uid://dtj3ymphuxxnc" path="res://audio/music_player.gd" id="20_music_player"]
-[ext_resource type="AudioStream" uid="uid://cn3pp8cxlwxkk" path="res://audio/once_upon_a_time.mp3" id="21_music_track"]
+[ext_resource type="AudioStream" uid="uid://cn3n52v6wtnp8" path="res://audio/cave_story.mp3" id="21_music_track"]
 [ext_resource type="TileSet" uid="uid://ctq0o26xud3e1" path="res://stone/stone_tileset.tres" id="22_stone_tileset"]
 [ext_resource type="Texture2D" uid="uid://cwa2xlymobx0w" path="res://stone/stone_tiles.png" id="23_scenery_atlas"]
 [ext_resource type="PackedScene" path="res://bouncing_platform/bouncing_platform.tscn" id="24_bouncing_platform"]
