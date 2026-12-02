@@ -1,6 +1,7 @@
 extends AnimatableBody2D
 
 @onready var sprite: Sprite2D = $Sprite2D
+@export_range(0.5, 2.0, 0.05) var bounce_jump_multiplier := 1.55
 
 var _rest_scale := Vector2.ONE
 var _bounce_tween: Tween

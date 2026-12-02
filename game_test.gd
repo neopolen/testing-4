@@ -6,7 +6,6 @@ signal died
 enum State { GROUND, JUMP, DOUBLE_JUMP, FALL }
 
 const MAX_JUMPS := 2
-const BOUNCE_JUMP_MULTIPLIER := 1.55
 const MAX_HEALTH := 100.0
 const DAMAGE_FLASH_COLOR := Color(1.0, 0.12, 0.16, 1.0)
 const SUPER_DASH_SPEED_MULTIPLIER := 3.4
@@ -173,7 +172,7 @@ func _handle_bouncing_platform_landing() -> void:
 		var collider := collision.get_collider() as Node
 		if not is_instance_valid(collider) or not collider.is_in_group("bouncing_platforms"):
 			continue
-		velocity.y = jump_speed * BOUNCE_JUMP_MULTIPLIER
+		velocity.y = jump_speed * float(collider.get("bounce_jump_multiplier"))
 		current_gravity = jump_gravity
 		current_state = State.JUMP
 		jump_count = 1

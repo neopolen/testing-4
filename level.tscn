@@ -399,6 +399,12 @@ maximum_interval = 2.6
 [node name="BouncingPlatform" parent="." unique_id=1338670904 instance=ExtResource("24_bouncing_platform")]
 position = Vector2(-1001.00006, -148)
 scale = Vector2(0.68, 0.68)
+bounce_jump_multiplier = 1.15
+
+[node name="BouncingPlatform5" parent="." unique_id=2106272762 instance=ExtResource("24_bouncing_platform")]
+position = Vector2(-787, 10)
+scale = Vector2(0.935, 0.935)
+bounce_jump_multiplier = 1.15
 
 [node name="BouncingPlatform2" parent="." unique_id=2054277278 instance=ExtResource("24_bouncing_platform")]
 position = Vector2(-330, -138)
