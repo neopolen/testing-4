@@ -11,4 +11,5 @@ collision_layer = 2
 script = ExtResource("1_platform")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1553416198]
+position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_platform")
