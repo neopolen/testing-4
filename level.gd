@@ -6,6 +6,7 @@ var elapsed_time := 0.0
 
 const HINT_FULL_ALPHA_DISTANCE := 125.0
 const HINT_HIDDEN_DISTANCE := 340.0
+const VOID_DEATH_Y := 600.0
 const TOXIC_HEAT_LIMIT := 4
 const HEAT_GAUGE_EMPTY_COLOR := Color(0.18, 0.26, 0.18, 0.75)
 
@@ -48,6 +49,9 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if _game_finished:
 		return
+	if player.global_position.y > VOID_DEATH_Y:
+		player.take_damage(player.health)
+		return
 	if _player_touches_end_portal():
 		_finish_game()
 		return
@@ -60,6 +64,9 @@ func _on_moon_berry_collected() -> void:
 	_update_count_label()
 
 func _on_player_died() -> void:
+	if _game_finished:
+		return
+	_game_finished = true
 	game_over_audio.play()
 	var game_over_scene := preload("res://game_over/game_over_screen.tscn")
 	var game_over_screen := game_over_scene.instantiate()
@@ -82,6 +89,13 @@ func _finish_game() -> void:
 	_game_finished = true
 	victory_audio.play()
 	get_tree().paused = true
+	_restart_after_victory_audio()
+
+func _restart_after_victory_audio() -> void:
+	if victory_audio.playing:
+		await victory_audio.finished
+	get_tree().paused = false
+	get_tree().reload_current_scene()
 
 func _player_touches_end_portal() -> bool:
 	if not is_instance_valid(end_portal):

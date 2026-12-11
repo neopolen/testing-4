@@ -16,6 +16,7 @@ func _ready() -> void:
 	animation_sprite.stop()
 	animation_sprite.frame = 0
 	_fit_to_viewport()
+	_restart_after_animation()
 
 func _input(event: InputEvent) -> void:
 	if _is_restarting or not event is InputEventKey:
